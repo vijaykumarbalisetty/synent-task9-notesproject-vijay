@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div style="text-align: center; padding: 2rem;">
+        <h1 style="color: #ef4444;">🗑️ Delete Note?</h1>
+        <p style="margin-bottom: 2rem; color: var(--text-muted);">Are you sure you want to delete "<strong>{{ note.title }}</strong>"? This action cannot be undone.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background: #ef4444; color: white; width: 100%; margin-bottom: 1rem;">Yes, Delete Forever</button>
+            <a href="{% url 'view_notes' %}" class="btn" style="background: #e5e7eb; color: var(--text-main); width: 100%; text-decoration: none;">No, Keep It</a>
+        </form>
+    </div>
+{% endblock %}

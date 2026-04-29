@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>✨ Create New Note</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" placeholder="Give your note a title..." required>
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea name="content" id="content" placeholder="Write your thoughts here..." rows="8" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Note</button>
+    </form>
+    <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="{% url 'notes_list' %}" style="color: var(--text-muted); text-decoration: none; font-size: 0.875rem;">← Back to My Notes</a>
+    </div>
+{% endblock %}

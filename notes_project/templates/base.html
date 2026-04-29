@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Notes{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="{% url 'notes_list' %}" class="logo">📝 NoteFlow</a>
+            <div class="user-nav">
+                {% if user.is_authenticated %}
+                    <span class="username">{{ user.username }}</span>
+                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-link" style="background: none; border: none; color: var(--primary-color); cursor: pointer; font-weight: 500; font-family: inherit; font-size: inherit; padding: 0;">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}" style="margin-left: 10px;">Register</a>
+                {% endif %}
+            </div>
+        </div>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

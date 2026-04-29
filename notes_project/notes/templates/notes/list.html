@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>My Notes</h1>
+        <a href="{% url 'add_note' %}" class="btn btn-primary">Add New Note</a>
+    </header>
+
+    <div class="notes-list">
+        {% for note in notes %}
+            <article class="note">
+                <h3>{{ note.title }}</h3>
+                <p>{{ note.content }}</p>
+                <small>Added on {{ note.created_at|date:"F j, Y" }}</small>
+                <div class="note-actions" style="margin-top: 1rem; display: flex; gap: 10px;">
+                    <a href="{% url 'edit_note' note.id %}" class="btn btn-sm" style="background: #fbbf24; color: #1f2937; padding: 5px 10px; font-size: 0.75rem;">Edit</a>
+                    <a href="{% url 'delete_note' note.id %}" class="btn btn-sm" style="background: #ef4444; color: white; padding: 5px 10px; font-size: 0.75rem;">Delete</a>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-state">
+                <p>No notes found. Start by adding your first note!</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

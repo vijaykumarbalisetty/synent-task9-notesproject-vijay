@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>✏️ Edit Note</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" value="{{ note.title }}" required>
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea name="content" id="content" rows="8" required>{{ note.content }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Note</button>
+    </form>
+    <div style="margin-top: 1.5rem; text-align: center;">
+        <a href="{% url 'view_notes' %}" style="color: var(--text-muted); text-decoration: none; font-size: 0.875rem;">← Cancel and Back</a>
+    </div>
+{% endblock %}
